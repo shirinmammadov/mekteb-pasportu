@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Məktəb Pasportu</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2334;
+    --border: #2a3050;
+    --accent: #4f8ef7;
+    --accent2: #38d9a9;
+    --accent3: #f7c948;
+    --danger: #f7604f;
+    --text: #e8ecf4;
+    --text2: #8a93b2;
+    --text3: #556080;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans Condensed', sans-serif;
+    --radius: 6px;
+    --transition: 0.18s ease;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .header-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+  }
+  .school-info-bar {
+    display: none;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--text2);
+  }
+  .school-info-bar .school-name-tag {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .utis-tag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  /* ── LAYOUT ── */
+  .app { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* ── LOGIN SCREEN ── */
+  #login-screen {
+    min-height: calc(100vh - 56px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0;
+  }
+  .login-box {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+  }
+  .login-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+  .login-title {
+    font-size: 22px; font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .login-sub {
+    font-size: 13px; color: var(--text2);
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .login-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .login-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color var(--transition);
+    margin-bottom: 16px;
+  }
+  .login-input:focus { border-color: var(--accent); }
+  .login-input::placeholder { color: var(--text3); font-size: 14px; letter-spacing: 0.05em; }
+  .btn-primary {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 13px;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+  }
+  .btn-primary:hover { background: #6ba3ff; transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .login-error {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--danger);
+    display: none;
+    text-align: center;
+  }
+  .first-time-note {
+    margin-top: 20px;
+    padding: 12px 16px;
+    background: rgba(79,142,247,0.08);
+    border: 1px solid rgba(79,142,247,0.2);
+    border-radius: var(--radius);
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .first-time-note strong { color: var(--accent); }
+
+  /* ── FORM SCREEN ── */
+  #form-screen { display: none; }
+
+  /* ── CYCLE SELECTOR ── */
+  .cycle-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .cycle-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .cycle-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cycle-chip {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--mono);
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text2);
+    transition: all var(--transition);
+  }
+  .cycle-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .new-cycle-btn {
+    margin-left: auto;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--accent2);
+    background: rgba(56,217,169,0.08);
+    color: var(--accent2);
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+  .new-cycle-btn:hover { background: rgba(56,217,169,0.15); }
+
+  /* ── SECTION TABS ── */
+  .section-nav {
+    display: flex;
+    gap: 0;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .section-nav::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 10px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text3);
+    cursor: pointer;
+    border: none;
+    background: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all var(--transition);
+    position: relative;
+  }
+  .nav-tab:hover { color: var(--text2); }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .nav-tab .tab-badge {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* ── STATIC BANNER ── */
+  .static-banner {
+    background: rgba(247,201,72,0.07);
+    border: 1px solid rgba(247,201,72,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #c9a432;
+  }
+  .static-banner .icon { font-size: 16px; }
+
+  /* ── FORM SECTIONS ── */
+  .form-section { display: none; }
+  .form-section.active { display: block; }
+
+  /* ── FIELD GROUP ── */
+  .field-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .field-group-header {
+    padding: 12px 18px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-family: var(--mono);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .field-group-header .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+  .field-group-body { padding: 4px 0; }
+
+  /* ── FIELD ROW ── */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .field-row.single { grid-template-columns: 1fr; }
+  .field-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+  .field-row.quad { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  .field-item {
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(42,48,80,0.5);
+    border-right: 1px solid rgba(42,48,80,0.5);
+  }
+  .field-item:last-child { border-right: none; }
+  .field-row:last-child .field-item { border-bottom: none; }
+
+  .field-label {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1.3;
+  }
+  .field-label .req { color: var(--danger); }
+  .field-label .static-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent3);
+    flex-shrink: 0;
+  }
+  .field-label .dynamic-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  .field-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    padding: 8px 10px;
+    outline: none;
+    transition: border-color var(--transition);
+  }
+  .field-input:focus { border-color: var(--accent); }
+  .field-input[readonly] {
+    background: rgba(247,201,72,0.04);
+    border-color: rgba(247,201,72,0.15);
+    color: var(--text2);
+    cursor: default;
+  }
+  .field-input.number-input { font-family: var(--mono); letter-spacing: 0.05em; }
+  .field-input.error { border-color: var(--danger); }
+
+  select.field-input {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238a93b2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+  }
+
+  /* ── SCORE TABLE ── */
+  .score-table-wrap { padding: 4px 0 0; overflow-x: auto; }
+  .score-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .score-table th {
+    background: var(--surface2);
+    padding: 8px 12px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text3);
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+  }
+  .score-table th:first-child { text-align: left; }
+  .score-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid rgba(42,48,80,0.4);
+    text-align: center;
+    vertical-align: middle;
+  }
+  .score-table td:first-child {
+    text-align: left;
+    color: var(--text2);
+    font-size: 12px;
+    padding-left: 18px;
+    white-space: nowrap;
+  }
+  .score-table tr:last-child td { border-bottom: none; }
+  .score-table input {
+    width: 68px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 5px 6px;
+    text-align: center;
+    outline: none;
+    transition: border-color var(--transition);
+  }
+  .score-table input:focus { border-color: var(--accent); }
+  .score-table .subj-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-right: 6px;
+    font-family: var(--mono);
+  }
+  .tag-az { background: rgba(79,142,247,0.15); color: var(--accent); }
+  .tag-riy { background: rgba(56,217,169,0.15); color: var(--accent2); }
+  .tag-teb { background: rgba(247,201,72,0.15); color: var(--accent3); }
+  .tag-xar { background: rgba(247,96,79,0.15); color: var(--danger); }
+
+  /* ── SUBMIT BAR ── */
+  .submit-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    z-index: 100;
+  }
+  .submit-status {
+    font-size: 12px;
+    color: var(--text2);
+  }
+  .submit-status strong { color: var(--text); }
+  .btn-submit {
+    padding: 11px 32px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity var(--transition), transform var(--transition);
+  }
+  .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-logout {
+    padding: 8px 16px;
+    background: transparent;
+    color: var(--text3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .btn-logout:hover { color: var(--text); border-color: var(--text3); }
+
+  /* ── SUCCESS ── */
+  #success-screen {
+    display: none;
+    min-height: calc(100vh - 56px);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  .success-icon { font-size: 56px; }
+  .success-title { font-size: 24px; font-weight: 700; }
+  .success-sub { color: var(--text2); font-size: 14px; max-width: 380px; line-height: 1.6; }
+  .btn-back {
+    margin-top: 8px;
+    padding: 10px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .btn-back:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--text2);
+  }
+  .legend-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+
+  @media (max-width: 600px) {
+    .field-row { grid-template-columns: 1fr; }
+    .field-row.triple, .field-row.quad { grid-template-columns: 1fr 1fr; }
+    .submit-bar { padding: 12px 16px; }
+    .header { padding: 0 16px; }
+    .app { padding: 20px 12px 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">🏫 Məktəb Pasportu</div>
+  <div class="school-info-bar" id="school-info-bar">
+    <span class="school-name-tag" id="hdr-school-name"></span>
+    <span class="utis-tag" id="hdr-utis"></span>
+  </div>
+  <div class="header-badge">2025–2026</div>
+</div>
+
+<div class="app">
+
+<!-- ════════════════════════════════════════════════
+     LOGIN SCREEN
+════════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-icon">🏫</div>
+    <div class="login-title">Məktəb Pasportuna Giriş</div>
+    <div class="login-sub">UTİS kodunuzu daxil edin. Əvvəl doldurulmuş məlumatlar avtomatik yüklənəcək.</div>
+    <label class="login-label">UTİS KOD</label>
+    <input class="login-input" id="utis-input" type="text" maxlength="12"
+           placeholder="000000000" inputmode="numeric">
+    <button class="btn-primary" onclick="doLogin()">Daxil ol →</button>
+    <div class="login-error" id="login-error">UTİS kod tapılmadı. Yenidən yoxlayın.</div>
+    <div class="first-time-note">
+      <strong>İlk dəfə doldurursunuz?</strong> Narahat olmayın — bütün bölmələr boş görünəcək. Doldurduqdan sonra növbəti dəfə məlumatlarınız avtomatik yüklənəcək.
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     FORM SCREEN
+════════════════════════════════════════════════ -->
+<div id="form-screen">
+
+  <!-- Cycle selector -->
+  <div class="cycle-bar">
+    <span class="cycle-label">Tədris ili:</span>
+    <div class="cycle-chips" id="cycle-chips"></div>
+    <button class="new-cycle-btn" onclick="addNewCycle()">+ Yeni dövr</button>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--accent3)"></div>
+      Statik məlumat (bir dəfə doldurulur)
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--accent2)"></div>
+      Dinamik məlumat (hər dövr yenilənir)
+    </div>
+  </div>
+
+  <!-- Section tabs -->
+  <div class="section-nav" id="section-nav"></div>
+
+  <!-- ── SECTION 1: Ümumi Məlumatlar ── -->
+  <div class="form-section active" id="sec-0">
+    <div class="static-banner">
+      <span class="icon">🔒</span>
+      Bu bölmə <strong>bir dəfə doldurulur</strong>. Sonrakı dövrlərdə avtomatik yüklənir.
+    </div>
+
+    <div class="field-group">
+      <div class="field-group-header">
+        <div class="dot" style="background:var(--accent)"></div>
+        Məktəb Haqqında
+      </div>
+      <div class="field-group-body">
+        <div class="field-row single">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Məktəbin tam adı <span class="req">*</span></div>
+            <input class="field-input" id="f_mekteb_adi" type="text" placeholder="Tam rəsmi adı daxil edin" required>
+          </div>
+        </div>
+        <div class="field-row single">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Məktəbin ünvanı</div>
+            <input class="field-input" id="f_unvan" type="text" placeholder="Rayon, kənd/şəhər, küçə">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Əlaqə nömrəsi</div>
+            <input class="field-input" id="f_telefon" type="tel" placeholder="012 XXX-XX-XX">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>İnternet səhifəsi</div>
+            <input class="field-input" id="f_website" type="url" placeholder="https://...">
+          </div>
+        </div>
+        <div class="field-row triple">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Tabeçilik</div>
+            <input class="field-input" id="f_tabecilik" type="text" placeholder="RTİ / MRTE...">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Rayon / Şəhər</div>
+            <input class="field-input" id="f_rayon" type="text" placeholder="Rayon adı">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>UTİS KOD <span class="req">*</span></div>
+            <input class="field-input number-input" id="f_utis" type="text" readonly>
+          </div>
+        </div>
+        <div class="field-row triple">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Məktəbin statusu</div>
+            <select class="field-input" id="f_status">
+              <option value="">Seçin...</option>
+              <option>kənd</option><option>qəsəbə</option><option>şəhər</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Müəssisənin növü</div>
+            <select class="field-input" id="f_nov">
+              <option value="">Seçin...</option>
+              <option>tam orta ümumtəhsil məktəbi</option>
+              <option>ümumi orta ümumtəhsil məktəbi</option>
+              <option>ibtidai ümumtəhsil məktəbi</option>
+              <option>məktəb-lisey</option>
+              <option>gimnaziya</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Fəaliyyətə başladığı il</div>
+            <input class="field-input number-input" id="f_il" type="number" min="1800" max="2025" placeholder="YYYY">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-group-header">
+        <div class="dot" style="background:var(--accent2)"></div>
+        Rəhbərlik
+      </div>
+      <div class="field-group-body">
+        <div class="field-row">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Direktoru (S.A.A.)</div>
+            <input class="field-input" id="f_direktor" type="text" placeholder="Soyadı Adı Atasının adı">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Direktorun əlaqə nömrəsi</div>
+            <input class="field-input" id="f_dir_tel" type="tel" placeholder="0XX XXX XX XX">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: Məktəb İdarəetməsi ── -->
+  <div class="form-section" id="sec-1">
+    <div class="field-group">
+      <div class="field-group-header">
+        <div class="dot" style="background:var(--accent2)"></div>
+        Cari Tədris İli — İdarəetmə
+      </div>
+      <div class="field-group-body">
+        <div class="field-row triple">
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Fəaliyyət planı varmı?</div>
+            <select class="field-input" id="f_feal_plan">
+              <option value="">Seçin...</option>
+              <option>bəli</option><option>xeyr</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Plan nəzarət tezliyi</div>
+            <select class="field-input" id="f_plan_tezlik">
+              <option value="">Seçin...</option>
+              <option>aylıq</option><option>rüblük</option><option>yarımillik</option><option>illik</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>MİP varmı?</div>
+            <select class="field-input" id="f_mip">
+              <option value="">Seçin...</option>
+              <option>bəli</option><option>xeyr</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row triple">
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Dərsdinləmə sayı</div>
+            <input class="field-input number-input" id="f_dersdinleme" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Direktor/müavin dərs dinl.</div>
+            <input class="field-input number-input" id="f_dir_ders" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Pedaqoji şura sayı</div>
+            <input class="field-input number-input" id="f_ped_sura" type="number" min="0" placeholder="0">
+          </div>
+        </div>
+        <div class="field-row single">
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Valideynlərlə əməkdaşlıq səviyyəsi</div>
+            <select class="field-input" id="f_valideyn">
+              <option value="">Seçin...</option>
+              <option>əla</option><option>yaxşı</option><option>qənaətbəxş</option><option>qeyri-qənaətbəxş</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-group-header">
+        <div class="dot" style="background:var(--accent3)"></div>
+        Rəqəmsal Platformalar
+      </div>
+      <div class="field-group-body">
+        <div class="field-row quad">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Cerebry</div>
+            <select class="field-input" id="f_cerebry">
+              <option value="">Seçin...</option><option>✓</option><option>—</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>PİSA for Schools</div>
+            <select class="field-input" id="f_pisa">
+              <option value="">Seçin...</option><option>✓</option><option>—</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Bilbacar</div>
+            <select class="field-input" id="f_bilbacar">
+              <option value="">Seçin...</option><option>✓</option><option>—</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>e-BSQ</div>
+            <select class="field-input" id="f_ebsq">
+              <option value="">Seçin...</option><option>✓</option><option>—</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row single">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Digər platform</div>
+            <input class="field-input" id="f_diger_platform" type="text" placeholder="Digər platformun adı (varsa)">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: İnfrastruktur ── -->
+  <div class="form-section" id="sec-2">
+    <div class="static-banner">
+      <span class="icon">🔒</span>
+      Bu bölmə <strong>bir dəfə doldurulur</strong>. Dəyişiklik olduqda yeniləyin.
+    </div>
+    <div class="field-group">
+      <div class="field-group-header"><div class="dot" style="background:var(--accent3)"></div>İnfrastruktur</div>
+      <div class="field-group-body">
+        <div class="field-row triple">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Sinif otaqları sayı</div>
+            <input class="field-input number-input" id="f_sinif" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>İdman zalı</div>
+            <select class="field-input" id="f_idman_zali">
+              <option value="">Seçin...</option>
+              <option>var (yaxşı vəziyyətdə)</option>
+              <option>cari təmirə ehtiyacı var</option>
+              <option>əsaslı təmirə ehtiyacı var</option>
+              <option>yoxdur</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>İdman meydançası</div>
+            <select class="field-input" id="f_idman_meydan">
+              <option value="">Seçin...</option>
+              <option>var (yaxşı vəziyyətdə)</option>
+              <option>cari təmirə ehtiyacı var</option>
+              <option>əsaslı təmirə ehtiyacı var</option>
+              <option>yoxdur</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row triple">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Akt zalı</div>
+            <select class="field-input" id="f_akt">
+              <option value="">Seçin...</option>
+              <option>var (yaxşı vəziyyətdə)</option>
+              <option>cari təmirə ehtiyacı var</option>
+              <option>əsaslı təmirə ehtiyacı var</option>
+              <option>yoxdur</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Kitabxana</div>
+            <select class="field-input" id="f_kitabxana">
+              <option value="">Seçin...</option>
+              <option>var (yaxşı vəziyyətdə)</option>
+              <option>cari təmirə ehtiyacı var</option>
+              <option>əsaslı təmirə ehtiyacı var</option>
+              <option>yoxdur</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Yeməkxana</div>
+            <select class="field-input" id="f_yemekxana">
+              <option value="">Seçin...</option>
+              <option>var (yaxşı vəziyyətdə)</option>
+              <option>cari təmirə ehtiyacı var</option>
+              <option>əsaslı təmirə ehtiyacı var</option>
+              <option>yoxdur</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row triple">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>İstilik statusu</div>
+            <select class="field-input" id="f_istilik">
+              <option value="">Seçin...</option>
+              <option>tam qızır</option><option>qismən qızır</option><option>qızmır</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>İstilik sistemi növü</div>
+            <select class="field-input" id="f_istilik_nov">
+              <option value="">Seçin...</option>
+              <option>mərkəzi</option><option>kombi</option><option>qazanlıq</option>
+              <option>elektrik</option><option>sobalar</option><option>yoxdur</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Sanitar qovşaqlar</div>
+            <select class="field-input" id="f_sanitar">
+              <option value="">Seçin...</option>
+              <option>yaxşı vəziyyətdə</option>
+              <option>cari təmirə ehtiyacı var</option>
+              <option>əsaslı təmirə ehtiyacı var</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row triple">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>İnternet təminatı</div>
+            <select class="field-input" id="f_internet">
+              <option value="">Seçin...</option>
+              <option>fiber optik</option><option>ADSL</option>
+              <option>mobil internet</option><option>yoxdur</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Kompüter sayı</div>
+            <input class="field-input number-input" id="f_komputer" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Proyektor sayı</div>
+            <input class="field-input number-input" id="f_proyektor" type="number" min="0" placeholder="0">
+          </div>
+        </div>
+        <div class="field-row quad">
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>İnformatika otağı sayı</div>
+            <input class="field-input number-input" id="f_inf_otag" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Fizika laboratoriyası</div>
+            <input class="field-input number-input" id="f_fiz_lab" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>Kimya laboratoriyası</div>
+            <input class="field-input number-input" id="f_kim_lab" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="static-dot"></div>STEAM laboratoriyası</div>
+            <input class="field-input number-input" id="f_steam" type="number" min="0" placeholder="0">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4: Kadr Potensialı ── -->
+  <div class="form-section" id="sec-3">
+    <div class="field-group">
+      <div class="field-group-header"><div class="dot" style="background:var(--accent2)"></div>Müəllim Dövriyyəsi — Cari İl</div>
+      <div class="field-group-body">
+        <div class="field-row quad">
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Ümumi müəllim sayı</div>
+            <input class="field-input number-input" id="f_muellim_umumi" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>İşə başlayanlar</div>
+            <input class="field-input number-input" id="f_muellim_yeni" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>İşdən ayrılanlar</div>
+            <input class="field-input number-input" id="f_muellim_ayril" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Dövriyyə faizi %</div>
+            <input class="field-input number-input" id="f_muellim_dov" type="number" min="0" max="100" step="0.1" placeholder="0.0">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="field-group">
+      <div class="field-group-header"><div class="dot" style="background:var(--accent2)"></div>Sertifikasiya — Cari İl</div>
+      <div class="field-group-body">
+        <div class="field-row quad">
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Keçənlər (nəfər)</div>
+            <input class="field-input number-input" id="f_sert_kecen" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Keçmə faizi %</div>
+            <input class="field-input number-input" id="f_sert_faiz" type="number" min="0" max="100" step="0.1" placeholder="0.0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Keçməyənlər</div>
+            <input class="field-input number-input" id="f_sert_kecmeyen" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Təkrar keçməyənlər</div>
+            <input class="field-input number-input" id="f_sert_tekrar" type="number" min="0" placeholder="0">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5: Şagird Kontingenti ── -->
+  <div class="form-section" id="sec-4">
+    <div class="field-group">
+      <div class="field-group-header"><div class="dot" style="background:var(--accent2)"></div>Şagird Sayı — Cari İl</div>
+      <div class="field-group-body">
+        <div class="field-row triple">
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Ümumi şagird sayı</div>
+            <input class="field-input number-input" id="f_sagird_umumi" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Qız şagird sayı</div>
+            <input class="field-input number-input" id="f_sagird_qiz" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Yeni qəbul olunanlar</div>
+            <input class="field-input number-input" id="f_sagird_yeni" type="number" min="0" placeholder="0">
+          </div>
+        </div>
+        <div class="field-row triple">
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>İbtidai səviyyə</div>
+            <input class="field-input number-input" id="f_sagird_ibt" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Ümumi orta səviyyə</div>
+            <input class="field-input number-input" id="f_sagird_orta" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Tam orta səviyyə</div>
+            <input class="field-input number-input" id="f_sagird_tam" type="number" min="0" placeholder="0">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Aztəminatlı/sosial həssas şagirdlər</div>
+            <input class="field-input number-input" id="f_sagird_sosial" type="number" min="0" placeholder="0">
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Sağlamlıq imkanları məhdud</div>
+            <input class="field-input number-input" id="f_sagird_sim" type="number" min="0" placeholder="0">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="field-group">
+      <div class="field-group-header"><div class="dot" style="background:var(--accent2)"></div>Diaqnostik Qiymətləndirmə</div>
+      <div class="field-group-body">
+        <div class="field-row">
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Diaqnostik qiymətləndirmə aparılıbmı?</div>
+            <select class="field-input" id="f_diaq">
+              <option value="">Seçin...</option><option>bəli</option><option>xeyr</option>
+            </select>
+          </div>
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Nəticələr valideynlərlə paylaşılıbmı?</div>
+            <select class="field-input" id="f_diaq_paylasil">
+              <option value="">Seçin...</option><option>bəli</option><option>xeyr</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row single">
+          <div class="field-item">
+            <div class="field-label"><div class="dynamic-dot"></div>Çətinlik müşahidə olunan fənlər</div>
+            <input class="field-input" id="f_diaq_fenn" type="text" placeholder="Fənn adlarını yazın">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 6: BSQ ── -->
+  <div class="form-section" id="sec-5">
+    <div class="field-group">
+      <div class="field-group-header"><div class="dot" style="background:var(--accent2)"></div>Böyük Summativ Qiymətləndirmə (BSQ) — Cari İl</div>
+      <div class="score-table-wrap">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Sinif / Fənn</th>
+              <th>BSQ 1 Balı</th>
+              <th>BSQ 2 Balı</th>
+            </tr>
+          </thead>
+          <tbody id="bsq-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 7: KSQ ── -->
+  <div class="form-section" id="sec-6">
+    <div class="field-group">
+      <div class="field-group-header"><div class="dot" style="background:var(--accent2)"></div>Kiçik Summativ Qiymətləndirmə (KSQ) — Cari Dövr</div>
+      <div class="score-table-wrap">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Sinif / Fənn</th>
+              <th>KSQ 1</th><th>KSQ 2</th><th>KSQ 3</th>
+              <th>KSQ 4</th><th>KSQ 5</th><th>KSQ 6</th>
+            </tr>
+          </thead>
+          <tbody id="ksq-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 8: Monitorinq ── -->
+  <div class="form-section" id="sec-7">
+    <div class="field-group">
+      <div class="field-group-header"><div class="dot" style="background:var(--accent2)"></div>Monitorinq / Buraxılış İmtahanı — Cari İl</div>
+      <div class="score-table-wrap">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Göstərici</th>
+              <th>Orta bal</th>
+              <th>Zəif nəticə %</th>
+            </tr>
+          </thead>
+          <tbody id="mon-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 9: Davamiyyət ── -->
+  <div class="form-section" id="sec-8">
+    <div class="field-group">
+      <div class="field-group-header"><div class="dot" style="background:var(--accent2)"></div>Davamiyyət (%)</div>
+      <div class="score-table-wrap">
+        <table class="score-table">
+          <thead>
+            <tr><th>Sinif</th><th>Sentyabr</th><th>Oktyabr</th><th>Noyabr</th><th>Orta %</th></tr>
+          </thead>
+          <tbody id="dav-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="field-group">
+      <div class="field-group-header"><div class="dot" style="background:var(--danger)"></div>Müntəzəm Gəlməyənlər (%)</div>
+      <div class="score-table-wrap">
+        <table class="score-table">
+          <thead>
+            <tr><th>Sinif</th><th>Sentyabr</th><th>Oktyabr</th><th>Noyabr</th><th>Faiz %</th></tr>
+          </thead>
+          <tbody id="abs-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /form-screen -->
+
+<!-- ── SUCCESS ── -->
+<div id="success-screen">
+  <div class="success-icon">✅</div>
+  <div class="success-title">Məlumatlar uğurla göndərildi!</div>
+  <div class="success-sub">Məktəb pasportunuz saxlanıldı. Növbəti dövrdə UTİS kodunuzla giriş etdikdə məlumatlarınız hazır olacaq.</div>
+  <button class="btn-back" onclick="goBack()">← Geri qayıt</button>
+</div>
+
+<!-- SUBMIT BAR -->
+<div class="submit-bar" id="submit-bar" style="display:none">
+  <div>
+    <button class="btn-logout" onclick="doLogout()">← Çıxış</button>
+  </div>
+  <div class="submit-status" id="submit-status"></div>
+  <button class="btn-submit" onclick="doSubmit()">Göndər ✓</button>
+</div>
+
+</div><!-- /app -->
+
+<script>
+// ── DATA STORE (localStorage) ──────────────────────────────────────────────
+const STORE_KEY = 'mekteb_pasport_v2';
+
+function loadStore() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+  catch { return {}; }
+}
+function saveStore(data) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(data));
+}
+
+// ── SECTIONS CONFIG ────────────────────────────────────────────────────────
+const SECTIONS = [
+  { id: 'sec-0', label: 'Ümumi',      icon: '🏫' },
+  { id: 'sec-1', label: 'İdarəetmə',  icon: '📋' },
+  { id: 'sec-2', label: 'İnfra',      icon: '🏗️' },
+  { id: 'sec-3', label: 'Kadrlar',    icon: '👩‍🏫' },
+  { id: 'sec-4', label: 'Şagirdlər',  icon: '🎒' },
+  { id: 'sec-5', label: 'BSQ',        icon: '📊' },
+  { id: 'sec-6', label: 'KSQ',        icon: '📝' },
+  { id: 'sec-7', label: 'Monitorinq', icon: '📈' },
+  { id: 'sec-8', label: 'Davamiyyət', icon: '📅' },
+];
+
+// ── STATE ──────────────────────────────────────────────────────────────────
+let currentUtis = null;
+let currentCycle = null;
+let activeSection = 0;
+
+// ── BSQ / KSQ / MON TABLE CONFIGS ─────────────────────────────────────────
+const GRADE_SUBJECTS = [
+  { sinif: 'IV',  fenn: 'Azərbaycan dili', tag: 'tag-az' },
+  { sinif: 'IV',  fenn: 'Riyaziyyat',      tag: 'tag-riy' },
+  { sinif: 'VI',  fenn: 'Azərbaycan dili', tag: 'tag-az' },
+  { sinif: 'VI',  fenn: 'Riyaziyyat',      tag: 'tag-riy' },
+  { sinif: 'IX',  fenn: 'Azərbaycan dili', tag: 'tag-az' },
+  { sinif: 'IX',  fenn: 'Riyaziyyat',      tag: 'tag-riy' },
+  { sinif: 'XI',  fenn: 'Azərbaycan dili', tag: 'tag-az' },
+  { sinif: 'XI',  fenn: 'Riyaziyyat',      tag: 'tag-riy' },
+];
+
+const MON_ROWS = [
+  { label: 'IV sinif – Azərbaycan dili', tag: 'tag-az' },
+  { label: 'IV sinif – Riyaziyyat',      tag: 'tag-riy' },
+  { label: 'VI sinif – Azərbaycan dili', tag: 'tag-az' },
+  { label: 'VI sinif – Riyaziyyat',      tag: 'tag-riy' },
+  { label: 'VI sinif – Təbiət',          tag: 'tag-teb' },
+  { label: 'IX sinif – Azərbaycan dili', tag: 'tag-az' },
+  { label: 'IX sinif – Riyaziyyat',      tag: 'tag-riy' },
+  { label: 'IX sinif – Xarici dil',      tag: 'tag-xar' },
+];
+
+const ATT_ROWS = ['IV sinif', 'VI sinif', 'IX sinif', 'XI sinif'];
+
+// ── BUILD TABLES ───────────────────────────────────────────────────────────
+function buildTables() {
+  // BSQ
+  const bsqTbody = document.getElementById('bsq-tbody');
+  GRADE_SUBJECTS.forEach((gs, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><span class="subj-tag ${gs.tag}">${gs.sinif}</span>${gs.fenn}</td>
+      <td><input type="number" min="0" max="100" step="0.1" id="bsq_1_${i}" placeholder="—"></td>
+      <td><input type="number" min="0" max="100" step="0.1" id="bsq_2_${i}" placeholder="—"></td>`;
+    bsqTbody.appendChild(tr);
+  });
+
+  // KSQ
+  const ksqTbody = document.getElementById('ksq-tbody');
+  GRADE_SUBJECTS.forEach((gs, i) => {
+    const tr = document.createElement('tr');
+    let cols = '';
+    for (let k = 1; k <= 6; k++)
+      cols += `<td><input type="number" min="0" max="100" step="0.1" id="ksq_${k}_${i}" placeholder="—"></td>`;
+    tr.innerHTML = `<td><span class="subj-tag ${gs.tag}">${gs.sinif}</span>${gs.fenn}</td>${cols}`;
+    ksqTbody.appendChild(tr);
+  });
+
+  // Monitoring
+  const monTbody = document.getElementById('mon-tbody');
+  MON_ROWS.forEach((mr, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><span class="subj-tag ${mr.tag}">●</span>${mr.label}</td>
+      <td><input type="number" min="0" max="100" step="0.1" id="mon_bal_${i}" placeholder="—"></td>
+      <td><input type="number" min="0" max="100" step="0.1" id="mon_zeif_${i}" placeholder="—"></td>`;
+    monTbody.appendChild(tr);
+  });
+
+  // Attendance & Absenteeism
+  ['dav-tbody','abs-tbody'].forEach(tbId => {
+    const tb = document.getElementById(tbId);
+    ATT_ROWS.forEach((sinif, i) => {
+      const tr = document.createElement('tr');
+      const pfx = tbId === 'dav-tbody' ? 'dav' : 'abs';
+      tr.innerHTML = `
+        <td>${sinif}</td>
+        <td><input type="number" min="0" max="100" step="0.1" id="${pfx}_sep_${i}" placeholder="—"></td>
+        <td><input type="number" min="0" max="100" step="0.1" id="${pfx}_okt_${i}" placeholder="—"></td>
+        <td><input type="number" min="0" max="100" step="0.1" id="${pfx}_noy_${i}" placeholder="—"></td>
+        <td><input type="number" min="0" max="100" step="0.1" id="${pfx}_avg_${i}" placeholder="—"></td>`;
+      tb.appendChild(tr);
+    });
+  });
+}
+
+// ── BUILD NAV TABS ─────────────────────────────────────────────────────────
+function buildNav() {
+  const nav = document.getElementById('section-nav');
+  nav.innerHTML = '';
+  SECTIONS.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-tab' + (i === activeSection ? ' active' : '');
+    btn.innerHTML = `${s.icon} ${s.label}`;
+    btn.onclick = () => switchSection(i);
+    nav.appendChild(btn);
+  });
+}
+
+function switchSection(i) {
+  document.querySelectorAll('.form-section').forEach((s, idx) => {
+    s.classList.toggle('active', idx === i);
+  });
+  document.querySelectorAll('.nav-tab').forEach((b, idx) => {
+    b.classList.toggle('active', idx === i);
+  });
+  activeSection = i;
+}
+
+// ── CYCLE CHIPS ────────────────────────────────────────────────────────────
+function buildCycleChips() {
+  const store = loadStore();
+  const schoolData = store[currentUtis] || {};
+  const cycles = Object.keys(schoolData.cycles || {}).sort();
+  const container = document.getElementById('cycle-chips');
+  container.innerHTML = '';
+  cycles.forEach(cy => {
+    const chip = document.createElement('button');
+    chip.className = 'cycle-chip' + (cy === currentCycle ? ' active' : '');
+    chip.textContent = cy;
+    chip.onclick = () => loadCycle(cy);
+    container.appendChild(chip);
+  });
+}
+
+function addNewCycle() {
+  const cy = prompt('Yeni tədris ilini daxil edin (məs: 2025-2026):');
+  if (!cy || !cy.match(/^\d{4}-\d{4}$/)) {
+    alert('Format: 2025-2026'); return;
+  }
+  const store = loadStore();
+  if (!store[currentUtis].cycles) store[currentUtis].cycles = {};
+  if (!store[currentUtis].cycles[cy]) store[currentUtis].cycles[cy] = {};
+  saveStore(store);
+  currentCycle = cy;
+  buildCycleChips();
+  clearDynamicFields();
+  updateStatus();
+}
+
+// ── LOGIN ──────────────────────────────────────────────────────────────────
+function doLogin() {
+  const utis = document.getElementById('utis-input').value.trim();
+  if (!utis || utis.length < 6) {
+    document.getElementById('login-error').style.display = 'block';
+    document.getElementById('login-error').textContent = 'UTİS kodu ən az 6 rəqəm olmalıdır.';
+    return;
+  }
+
+  currentUtis = utis;
+  const store = loadStore();
+
+  // First time — create entry
+  if (!store[utis]) {
+    store[utis] = { static: {}, cycles: {} };
+    saveStore(store);
+  }
+
+  // Determine current cycle
+  const cycles = Object.keys(store[utis].cycles || {}).sort();
+  currentCycle = cycles.length > 0 ? cycles[cycles.length - 1] : '2025-2026';
+  if (!store[utis].cycles[currentCycle]) {
+    store[utis].cycles[currentCycle] = {};
+    saveStore(store);
+  }
+
+  showFormScreen(store[utis]);
+}
+
+function doLogout() {
+  currentUtis = null; currentCycle = null;
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('form-screen').style.display = 'none';
+  document.getElementById('submit-bar').style.display = 'none';
+  document.getElementById('school-info-bar').style.display = 'none';
+  document.getElementById('utis-input').value = '';
+  document.getElementById('login-error').style.display = 'none';
+}
+
+// ── SHOW FORM ──────────────────────────────────────────────────────────────
+function showFormScreen(schoolData) {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('form-screen').style.display = 'block';
+  document.getElementById('submit-bar').style.display = 'flex';
+
+  // Set UTİS in form
+  document.getElementById('f_utis').value = currentUtis;
+
+  // Load static data
+  fillStatic(schoolData.static || {});
+
+  // Load dynamic data for current cycle
+  fillDynamic((schoolData.cycles || {})[currentCycle] || {});
+
+  // Header
+  const name = schoolData.static?.mekteb_adi || 'Məktəb';
+  document.getElementById('hdr-school-name').textContent = name;
+  document.getElementById('hdr-utis').textContent = currentUtis;
+  document.getElementById('school-info-bar').style.display = 'flex';
+
+  buildCycleChips();
+  buildNav();
+  updateStatus();
+}
+
+// ── FILL FIELDS ────────────────────────────────────────────────────────────
+const STATIC_FIELDS = [
+  'mekteb_adi','unvan','telefon','website','tabecilik','rayon',
+  'status','nov','il','direktor','dir_tel',
+  'cerebry','pisa','bilbacar','ebsq','diger_platform',
+  'sinif','idman_zali','idman_meydan','akt','kitabxana','yemekxana',
+  'istilik','istilik_nov','sanitar','internet','komputer','proyektor',
+  'inf_otag','fiz_lab','kim_lab','steam',
+];
+
+function fillStatic(data) {
+  STATIC_FIELDS.forEach(k => {
+    const el = document.getElementById('f_' + k);
+    if (el && data[k] !== undefined) el.value = data[k];
+  });
+}
+
+function fillDynamic(data) {
+  // Simple fields
+  const dynFields = [
+    'feal_plan','plan_tezlik','mip','dersdinleme','dir_ders','ped_sura','valideyn',
+    'muellim_umumi','muellim_yeni','muellim_ayril','muellim_dov',
+    'sert_kecen','sert_faiz','sert_kecmeyen','sert_tekrar',
+    'sagird_umumi','sagird_qiz','sagird_yeni','sagird_ibt','sagird_orta',
+    'sagird_tam','sagird_sosial','sagird_sim',
+    'diaq','diaq_paylasil','diaq_fenn',
+  ];
+  dynFields.forEach(k => {
+    const el = document.getElementById('f_' + k);
+    if (el && data[k] !== undefined) el.value = data[k];
+  });
+
+  // Tables
+  GRADE_SUBJECTS.forEach((_, i) => {
+    ['bsq_1','bsq_2'].forEach(p => {
+      const el = document.getElementById(`${p}_${i}`);
+      if (el && data[`${p}_${i}`] !== undefined) el.value = data[`${p}_${i}`];
+    });
+    for (let k = 1; k <= 6; k++) {
+      const el = document.getElementById(`ksq_${k}_${i}`);
+      if (el && data[`ksq_${k}_${i}`] !== undefined) el.value = data[`ksq_${k}_${i}`];
+    }
+  });
+  MON_ROWS.forEach((_, i) => {
+    ['mon_bal','mon_zeif'].forEach(p => {
+      const el = document.getElementById(`${p}_${i}`);
+      if (el && data[`${p}_${i}`] !== undefined) el.value = data[`${p}_${i}`];
+    });
+  });
+  ATT_ROWS.forEach((_, i) => {
+    ['dav','abs'].forEach(pfx => {
+      ['sep','okt','noy','avg'].forEach(m => {
+        const el = document.getElementById(`${pfx}_${m}_${i}`);
+        if (el && data[`${pfx}_${m}_${i}`] !== undefined) el.value = data[`${pfx}_${m}_${i}`];
+      });
+    });
+  });
+}
+
+function clearDynamicFields() {
+  document.querySelectorAll('.field-input:not([readonly])').forEach(el => {
+    if (el.tagName === 'SELECT') el.value = '';
+    else if (!STATIC_FIELDS.some(k => el.id === 'f_'+k)) el.value = '';
+  });
+  // Clear table inputs
+  document.querySelectorAll('#bsq-tbody input, #ksq-tbody input, #mon-tbody input, #dav-tbody input, #abs-tbody input')
+    .forEach(el => el.value = '');
+}
+
+// ── LOAD CYCLE ─────────────────────────────────────────────────────────────
+function loadCycle(cy) {
+  currentCycle = cy;
+  const store = loadStore();
+  const schoolData = store[currentUtis] || {};
+  fillDynamic((schoolData.cycles || {})[cy] || {});
+  buildCycleChips();
+  updateStatus();
+}
+
+// ── COLLECT DATA ───────────────────────────────────────────────────────────
+function collectStatic() {
+  const d = {};
+  STATIC_FIELDS.forEach(k => {
+    const el = document.getElementById('f_' + k);
+    if (el) d[k] = el.value;
+  });
+  return d;
+}
+
+function collectDynamic() {
+  const d = {};
+  const dynFields = [
+    'feal_plan','plan_tezlik','mip','dersdinleme','dir_ders','ped_sura','valideyn',
+    'muellim_umumi','muellim_yeni','muellim_ayril','muellim_dov',
+    'sert_kecen','sert_faiz','sert_kecmeyen','sert_tekrar',
+    'sagird_umumi','sagird_qiz','sagird_yeni','sagird_ibt','sagird_orta',
+    'sagird_tam','sagird_sosial','sagird_sim',
+    'diaq','diaq_paylasil','diaq_fenn',
+  ];
+  dynFields.forEach(k => {
+    const el = document.getElementById('f_' + k);
+    if (el) d[k] = el.value;
+  });
+  GRADE_SUBJECTS.forEach((_, i) => {
+    ['bsq_1','bsq_2'].forEach(p => {
+      const el = document.getElementById(`${p}_${i}`);
+      if (el) d[`${p}_${i}`] = el.value;
+    });
+    for (let k = 1; k <= 6; k++) {
+      const el = document.getElementById(`ksq_${k}_${i}`);
+      if (el) d[`ksq_${k}_${i}`] = el.value;
+    }
+  });
+  MON_ROWS.forEach((_, i) => {
+    ['mon_bal','mon_zeif'].forEach(p => {
+      const el = document.getElementById(`${p}_${i}`);
+      if (el) d[`${p}_${i}`] = el.value;
+    });
+  });
+  ATT_ROWS.forEach((_, i) => {
+    ['dav','abs'].forEach(pfx => {
+      ['sep','okt','noy','avg'].forEach(m => {
+        const el = document.getElementById(`${pfx}_${m}_${i}`);
+        if (el) d[`${pfx}_${m}_${i}`] = el.value;
+      });
+    });
+  });
+  return d;
+}
+
+// ── SUBMIT ─────────────────────────────────────────────────────────────────
+function doSubmit() {
+  const name = document.getElementById('f_mekteb_adi').value.trim();
+  if (!name) { switchSection(0); alert('Məktəbin tam adını daxil edin.'); return; }
+
+  const store = loadStore();
+  if (!store[currentUtis]) store[currentUtis] = { static: {}, cycles: {} };
+  store[currentUtis].static = collectStatic();
+  if (!store[currentUtis].cycles) store[currentUtis].cycles = {};
+  store[currentUtis].cycles[currentCycle] = collectDynamic();
+  store[currentUtis].lastUpdated = new Date().toISOString();
+  saveStore(store);
+
+  // Export to CSV for download
+  exportCSV(store[currentUtis]);
+
+  document.getElementById('form-screen').style.display = 'none';
+  document.getElementById('submit-bar').style.display = 'none';
+  document.getElementById('success-screen').style.display = 'flex';
+}
+
+// ── EXPORT CSV ─────────────────────────────────────────────────────────────
+function exportCSV(schoolData) {
+  const rows = [];
+  const s = schoolData.static || {};
+  const d = schoolData.cycles?.[currentCycle] || {};
+
+  const combined = { ...s, ...d, utis: currentUtis, cycle: currentCycle };
+  const headers = Object.keys(combined);
+  rows.push(headers.join(','));
+  rows.push(headers.map(k => `"${(combined[k]||'').toString().replace(/"/g,'""')}"`).join(','));
+
+  const blob = new Blob(['\ufeff' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `pasport_${currentUtis}_${currentCycle}.csv`;
+  a.click();
+}
+
+// ── STATUS ─────────────────────────────────────────────────────────────────
+function updateStatus() {
+  document.getElementById('submit-status').innerHTML =
+    `<strong>${currentCycle}</strong> dövrü · UTİS: ${currentUtis}`;
+}
+
+function goBack() {
+  document.getElementById('success-screen').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('school-info-bar').style.display = 'none';
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+buildTables();
+document.getElementById('utis-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+</script>
+</body>
+</html>
